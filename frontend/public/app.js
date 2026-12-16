@@ -33,6 +33,11 @@ const loadingPercent = document.getElementById("loadingPercent");
 const loadingHint = document.getElementById("loadingHint");
 const progressEl = document.querySelector(".progress");
 const predictBtnLabel = predictBtn.textContent;
+const API_BASE_URL = (window.API_BASE_URL || "").replace(/\/+$/, "");
+
+function apiUrl(path) {
+  return `${API_BASE_URL}/api/${path}`;
+}
 
 function fillSelect(select, selected) {
   select.innerHTML = NFL_TEAMS.map(
@@ -116,7 +121,7 @@ function updateProgress(data) {
 
 async function getModelStatus() {
   try {
-    const response = await fetch("/api/status", { cache: "no-store" });
+    const response = await fetch(apiUrl("status"), { cache: "no-store" });
     return await response.json();
   } catch {
     return { ready: false, progress: 0, message: "Waiting for the model server..." };
@@ -163,7 +168,7 @@ predictBtn.addEventListener("click", async () => {
   errorEl.hidden = true;
 
   try {
-    const response = await fetch("/api/predict", {
+    const response = await fetch(apiUrl("predict"), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ homeTeam, awayTeam }),
@@ -187,7 +192,7 @@ async function initScoreTicker() {
   if (!tickerContainer) return;
 
   try {
-    const response = await fetch("/api/scores");
+    const response = await fetch(apiUrl("scores"));
     const games = await response.json();
 
     if (!Array.isArray(games) || games.length === 0) {
