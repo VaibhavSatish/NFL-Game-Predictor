@@ -34,4 +34,3 @@ npm run dev
 
 - Add team logos
 - Deploy the predictor
-- Add an authentication system
